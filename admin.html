@@ -18,9 +18,7 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
-<li id="admin-link" style="display: none;">
-  <a href="admin.html">لوحة الأدمن</a>
-</li>
+
   <div id="page-loader" class="page-loader" aria-hidden="true">
     <div class="loader-ring"></div>
     <div class="loader-brand">AY SE</div>
@@ -141,7 +139,7 @@
           </div>
 
           <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة الأدمن">
-            <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="contact">رقم الموبايل واللينكات</button>
+            <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="contact">الموبايل وطرق الدفع واللينكات</button>
             <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="products">صور وأسعار المنتجات</button>
             <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="brand">الهوية والأقسام والصور الرئيسية</button>
             <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="security">الأمان والنسخ الاحتياطي</button>
@@ -150,13 +148,25 @@
           <!-- Panel 1: Phone Number & All Links -->
           <section class="admin-panel" data-admin-panel="contact">
             <div class="panel-card">
-              <h2 class="panel-title">تعديل رقم الموبايل واللينكات</h2>
+              <h2 class="panel-title">تعديل رقم الموبايل وطرق الدفع واللينكات</h2>
               <form id="admin-contact-form" class="form-stack">
                 <div class="admin-form-grid">
                   <div class="form-field">
                     <label for="cfg-whatsapp-num" class="form-label">رقم الموبايل / الواتساب لاستقبال الطلبات والحجوزات</label>
                     <input id="cfg-whatsapp-num" type="tel" class="form-control" placeholder="مثال: 01012345678 أو 201012345678">
                     <small style="color: var(--text-muted);">اكتب رقمك المصري مباشرة (مثل 010XXXXXXXX) وسيتم تحويله تلقائياً لرابط واتساب شغال.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-vodafone-cash" class="form-label">رقم محفظة فودافون كاش (Vodafone Cash)</label>
+                    <input id="cfg-vodafone-cash" type="tel" class="form-control" placeholder="مثال: 010XXXXXXXX">
+                    <small style="color: var(--text-muted);">يظهر للعميل عند اختيار الدفع عبر فودافون كاش.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="cfg-etisalat-cash" class="form-label">رقم محفظة اتصالات كاش (Etisalat Cash)</label>
+                    <input id="cfg-etisalat-cash" type="tel" class="form-control" placeholder="مثال: 011XXXXXXXX">
+                    <small style="color: var(--text-muted);">يظهر للعميل عند اختيار الدفع عبر اتصالات كاش.</small>
                   </div>
 
                   <div class="form-field">
@@ -185,8 +195,15 @@
                   </div>
                 </div>
 
+                <div class="admin-checkbox-row">
+                  <label class="res-toggle-label">
+                    <input id="cfg-cod-enabled" type="checkbox" class="res-checkbox" checked>
+                    <span>تفعيل خيار الدفع عند التوصيل (Cash on Delivery)</span>
+                  </label>
+                </div>
+
                 <div>
-                  <button type="submit" class="btn btn-primary btn-lg">حفظ رقم الموبايل واللينكات</button>
+                  <button type="submit" class="btn btn-primary btn-lg">حفظ رقم الموبايل وطرق الدفع واللينكات</button>
                 </div>
               </form>
             </div>
@@ -445,9 +462,7 @@
             <li><a href="cart.html">عربة التسوق</a></li>
             <li><a href="reservation.html">حجز المنتجات</a></li>
             <li><a href="checkout.html">إتمام الطلب</a></li>
-            <li id="admin-link" style="display: none;">
-  <a href="admin.html">لوحة الأدمن</a>
-</li>
+            <li><a href="admin.html">لوحة الأدمن</a></li>
           </ul>
         </div>
 

@@ -16,7 +16,118 @@
   <script src="js/main.js" defer></script>
   <script src="js/admin.js" defer></script>
 </head>
-<body>
+<body><!-- شاشة تسجيل دخول الأدمن -->
+<div id="admin-login-box" style="max-width: 400px; margin: 40px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+  <h3>دخول الأدمن</h3>
+  <form id="admin-login-form">
+    <div style="margin-bottom: 12px;">
+      <label for="admin-phone">رقم الموبايل</label>
+      <input id="admin-phone" type="tel" required placeholder="010xxxxxxxx" style="width: 100%; padding: 8px;" />
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label for="admin-password">كلمة المرور</label>
+      <input id="admin-password" type="password" required placeholder="••••••••" style="width: 100%; padding: 8px;" />
+    </div>
+    <button type="submit" style="width: 100%; padding: 10px; cursor: pointer;">تسجيل الدخول</button>
+    <p id="admin-login-error" style="color: red; margin-top: 10px; display: none;"></p>
+  </form>
+</div>
+
+<!-- محتوى لوحة الأدمن (مخفي افتراضياً حتى التحقق) -->
+<div id="admin-dashboard" style="display: none;">
+  <button id="admin-logout-btn" type="button">تسجيل الخروج</button>
+  <!-- ضع هنا أقسام لوحة الأدمن والمنتجات والإعدادات -->
+</div>
+
+<script>
+  // توحيد صيغة الرقم (إزالة المسافات والرموز)
+  function normalizePhone(phone) {
+    return (phone || "").replace(/\D/g, "");
+  }
+
+  // بيانات الأدمن الوحيد
+  const SINGLE_ADMIN = {
+    phone: normalizePhone("01102559236"), // غيّر الرقم لرقم الأدمن الفعلي
+    passwordHash: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918" // SHA-256 لكلمة المرور
+  };
+
+  const SESSION_KEY = "single_admin_session_v1";
+
+  // تحويل الباسورد إلى SHA-256 للمقارنة بدل كتابته نصاً صريحاً
+  async function sha256(text) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function showDashboard() {
+    document.getElementById("admin-login-box").style.display = "none";
+    document.getElementById("admin-dashboard").style.display = "block";
+  }
+
+  function showLogin() {
+    document.getElementById("admin-dashboard").style.display = "none";
+    document.getElementById("admin-login-box").style.display = "block";
+  }
+
+  // التحقق من وجود جلسة صالحة عند فتح الصفحة
+  (function initAdminSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return showLogin();
+      const session = JSON.parse(raw);
+      if (
+        session &&
+        session.phone === SINGLE_ADMIN.phone &&
+        session.hash === SINGLE_ADMIN.passwordHash &&
+        Date.now() < session.expiresAt
+      ) {
+        showDashboard();
+      } else {
+        sessionStorage.removeItem(SESSION_KEY);
+        showLogin();
+      }
+    } catch {
+      showLogin();
+    }
+  })();
+
+  // معالجة نموذج تسجيل الدخول
+  document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errorEl = document.getElementById("admin-login-error");
+    errorEl.style.display = "none";
+
+    const inputPhone = normalizePhone(document.getElementById("admin-phone").value);
+    const inputPass = document.getElementById("admin-password").value;
+    const inputHash = await sha256(inputPass);
+
+    if (inputPhone === SINGLE_ADMIN.phone && inputHash === SINGLE_ADMIN.passwordHash) {
+      // جلسة صالحة لمدة ساعتين في المتصفح الحالي فقط
+      sessionStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+          phone: inputPhone,
+          hash: inputHash,
+          expiresAt: Date.now() + 2 * 60 * 60 * 1000
+        })
+      );
+      showDashboard();
+    } else {
+      errorEl.textContent = "رقم الموبايل أو كلمة المرور غير صحيحة.";
+      errorEl.style.display = "block";
+    }
+  });
+
+  // تسجيل الخروج
+  document.getElementById("admin-logout-btn").addEventListener("click", () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    showLogin();
+  });
+</script>
   <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
   <div id="page-loader" class="page-loader" aria-hidden="true">
